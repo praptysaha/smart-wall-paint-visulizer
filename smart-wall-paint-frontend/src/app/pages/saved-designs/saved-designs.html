@@ -1,0 +1,76 @@
+
+<div class="saved-container">
+
+  <h1>My Saved Designs</h1>
+  <p class="subtitle">View all your saved room paint designs.</p>
+
+  <div *ngIf="loading" class="message">
+    Loading your designs...
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <div
+    *ngIf="!loading && !errorMessage && projects.length === 0"
+    class="empty-message">
+
+    <h2>No Saved Designs Yet!</h2>
+    <p>Your saved room designs will appear here.</p>
+
+    <a routerLink="/upload">Upload Room Image</a>
+  </div>
+
+  <div
+    class="design-grid"
+    *ngIf="!loading && !errorMessage && projects.length > 0">
+
+    <div class="design-card" *ngFor="let project of projects">
+
+      <img
+        [src]="project.editedImage || project.originalImage"
+        alt="Saved Room Design">
+
+      <div class="design-info">
+
+        <h3>{{ project.projectName }}</h3>
+
+        <p>
+          Selected Colour:
+          <span
+            class="color-box"
+            [style.backgroundColor]="project.selectedColor">
+          </span>
+          {{ project.selectedColor }}
+        </p>
+
+        <p>Opacity: {{ project.opacity * 100 }}%</p>
+
+        <p>
+          Saved:
+          {{ project.createdAt | date:'medium' }}
+        </p>
+        <button
+          type="button"
+          class="delete-btn"
+          (click)="deleteProject(project._id)">
+          Delete
+        </button>
+
+        <button
+          type="button"
+          class="download-btn"
+          (click)="downloadDesign(
+            project.editedImage || project.originalImage,
+            project.projectName
+          )">
+          Download
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

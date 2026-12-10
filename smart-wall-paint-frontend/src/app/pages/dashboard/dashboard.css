@@ -1,0 +1,211 @@
+
+:host {
+  display: block;
+  font-family: Arial, sans-serif;
+  color: #263238;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.dashboard-page {
+  min-height: 100vh;
+  background: #fffaf5;
+}
+
+/* Navbar */
+.dashboard-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 7%;
+  background: white;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #e67e22;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.nav-actions a {
+  text-decoration: none;
+  color: #263238;
+  font-weight: bold;
+}
+
+.nav-actions .logout-btn {
+  background: #e67e22;
+  color: white;
+  padding: 11px 20px;
+  border-radius: 6px;
+}
+
+/* Main Content */
+.dashboard-content {
+  padding: 45px 7%;
+}
+
+/* Welcome Section */
+.welcome-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff0df;
+  padding: 45px;
+  border-radius: 15px;
+  margin-bottom: 50px;
+}
+
+.welcome-tag {
+  color: #e67e22;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+  font-size: 13px;
+}
+
+.welcome-section h1 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.welcome-section p {
+  color: #777;
+  line-height: 1.6;
+}
+
+.welcome-icon {
+  font-size: 85px;
+}
+
+/* Start Design */
+.section-heading {
+  margin-bottom: 25px;
+}
+
+.section-heading h2,
+.design-section h2 {
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.section-heading p {
+  color: #777;
+}
+
+.upload-card {
+  background: white;
+  padding: 45px 25px;
+  text-align: center;
+  border: 2px dashed #e9b27e;
+  border-radius: 14px;
+  max-width: 650px;
+  margin: auto;
+}
+
+.upload-icon {
+  font-size: 55px;
+  margin-bottom: 20px;
+}
+
+.upload-card h3 {
+  font-size: 23px;
+  margin-bottom: 12px;
+}
+
+.upload-card p {
+  color: #777;
+  line-height: 1.7;
+  max-width: 450px;
+  margin: 0 auto 25px;
+}
+
+.upload-btn {
+  display: inline-block;
+  background: #e67e22;
+  color: white;
+  padding: 14px 25px;
+  text-decoration: none;
+  border-radius: 7px;
+  font-weight: bold;
+}
+
+.upload-btn:hover {
+  background: #cf6812;
+}
+
+/* My Designs */
+.design-section {
+  margin-top: 55px;
+}
+
+.empty-designs {
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  text-align: center;
+  padding: 45px 20px;
+  margin-top: 20px;
+}
+
+.empty-icon {
+  font-size: 45px;
+  margin-bottom: 15px;
+}
+
+.empty-designs h3 {
+  margin-bottom: 10px;
+}
+
+.empty-designs p {
+  color: #888;
+}
+
+/* Footer */
+footer {
+  background: #263238;
+  color: white;
+  text-align: center;
+  padding: 23px;
+  margin-top: 50px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .dashboard-navbar {
+    padding: 18px 5%;
+  }
+
+  .dashboard-content {
+    padding: 30px 5%;
+  }
+
+  .welcome-section {
+    padding: 30px 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .welcome-section h1 {
+    font-size: 25px;
+  }
+
+  .welcome-icon {
+    font-size: 60px;
+  }
+}

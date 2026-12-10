@@ -1,0 +1,145 @@
+
+<div class="editor-page">
+
+  <nav class="editor-navbar">
+    <div class="logo">Wall<span>Vision</span></div>
+
+    <div class="nav-links">
+      <a routerLink="/dashboard">Dashboard</a>
+      <a routerLink="/upload">Upload Image</a>
+    </div>
+  </nav>
+
+  <main class="editor-content">
+
+    <div class="page-heading">
+      <p class="tagline">DESIGN YOUR DREAM ROOM</p>
+      <h1>Smart Paint Editor</h1>
+      <p>Select your wall and choose your favourite paint colour.</p>
+    </div>
+
+    <div class="editor-layout">
+
+      <!-- Room Image and Canvas -->
+      <section class="room-preview">
+
+        <h2>Your Room Preview</h2>
+
+        @if (imageUrl) {
+
+          <div class="image-wrapper">
+
+            <img
+              [src]="imageUrl"
+              alt="Uploaded Room"
+              class="room-image"
+              (load)="onImageLoad()"
+            >
+
+            <canvas
+              #paintCanvas
+              class="paint-canvas"
+              (click)="onCanvasClick($event)">
+            </canvas>
+
+          </div>
+
+        } @else {
+          <p>No room image found. Please upload an image first.</p>
+        }
+
+        <div class="selection-controls">
+
+          <button
+            class="apply-btn"
+            (click)="startSelection()">
+            Start Wall Selection
+          </button>
+
+          <button
+            class="apply-btn"
+            (click)="finishSelection()"
+            [disabled]="!isDrawing">
+            Finish Selection
+          </button>
+
+          <button
+            class="reset-btn"
+            (click)="clearSelection()">
+            Reset
+          </button>
+
+        </div>
+
+        @if (isDrawing) {
+          <p class="instruction">
+            Click at least 3 points around the wall, then click Finish Selection.
+          </p>
+        }
+
+        @if (hasSelection) {
+          <p class="success-message">
+            Wall area selected successfully!
+          </p>
+        }
+
+      </section>
+
+      <!-- Colour Panel -->
+      <section class="colour-panel">
+
+        <h2>Choose Paint Colour</h2>
+        <p>Select your favourite colour.</p>
+
+        <div class="colour-palette">
+
+          @for (color of colors; track color) {
+            <button
+              class="colour"
+              [style.backgroundColor]="color"
+              [class.selected]="selectedColor === color"
+              (click)="selectColor(color)">
+            </button>
+          }
+
+        </div>
+
+        <p>Selected Colour: {{ selectedColor }}</p>
+
+        <label for="opacity">Paint Opacity: {{ opacity * 100 }}%</label>
+
+        <input
+          id="opacity"
+          type="range"
+          min="10"
+          max="100"
+          [value]="opacity * 100"
+          (input)="onOpacityChange($event)"
+        >
+
+        <button
+          class="apply-btn"
+          (click)="applyColor()"
+          [disabled]="!hasSelection">
+          Apply Colour
+        </button>
+
+        <button
+          class="apply-btn"
+          (click)="downloadImage()">
+          Download Edited Image
+        </button>
+        <button class="apply-btn" (click)="saveDesign()">
+  Save Design
+</button>
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer>
+    <p>© 2026 WallVision | Smart Wall Paint Visualizer</p>
+  </footer>
+
+</div>

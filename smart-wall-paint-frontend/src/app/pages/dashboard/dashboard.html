@@ -1,0 +1,67 @@
+
+<div class="dashboard-page">
+
+  <nav class="dashboard-navbar">
+    <div class="logo">Wall<span>Vision</span></div>
+
+    <div class="nav-actions">
+      <a routerLink="/">Home</a>
+      <button type="button" class="logout-btn" (click)="onLogout()">
+        Logout
+      </button>
+    </div>
+  </nav>
+
+  <main class="dashboard-content">
+
+    <section class="welcome-section">
+      <div>
+        <p class="welcome-tag">YOUR CREATIVE SPACE</p>
+        <h1>Welcome to Your Dashboard!</h1>
+        <p>Let's create something beautiful for your walls.</p>
+      </div>
+
+      <div class="welcome-icon">🏡</div>
+    </section>
+
+    <section class="start-section">
+
+      <div class="section-heading">
+        <h2>Start Your Design</h2>
+        <p>Transform your room with your favourite colours.</p>
+      </div>
+
+      <div class="upload-card">
+        <div class="upload-icon">📸</div>
+
+        <h3>Upload Your Room Image</h3>
+
+        <p>
+          Choose a photo of your room and start experimenting
+          with different wall colours.
+        </p>
+
+        <a routerLink="/upload" class="upload-btn">
+          Upload Room Image
+        </a>
+      </div>
+
+    </section>
+
+    <section class="design-section">
+      <h2>My Designs</h2>
+
+      <div class="empty-designs">
+        <div class="empty-icon">🎨</div>
+        <h3>No Designs Yet</h3>
+        <p>Your saved room designs will appear here.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 WallVision | Smart Wall Paint Visualizer</p>
+  </footer>
+
+</div>

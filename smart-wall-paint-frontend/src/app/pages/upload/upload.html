@@ -1,0 +1,79 @@
+
+<div class="upload-page">
+
+  <nav class="upload-navbar">
+    <div class="logo">Wall<span>Vision</span></div>
+
+    <div class="nav-links">
+      <a routerLink="/dashboard">Dashboard</a>
+      <a routerLink="/">Home</a>
+    </div>
+  </nav>
+
+  <main class="upload-content">
+
+    <div class="page-heading">
+      <p class="tagline">LET'S GET CREATIVE</p>
+      <h1>Upload Your Room Image</h1>
+      <p>
+        Choose a photo of your room and get ready to
+        transform your walls with beautiful colours.
+      </p>
+    </div>
+
+    <div class="upload-card">
+
+      <div class="upload-icon">📷</div>
+
+      <h2>Select Your Room Photo</h2>
+
+      <p class="upload-description">
+        Upload a JPG, JPEG or PNG image of your room.
+      </p>
+
+      <label for="roomImage" class="choose-btn">
+        Choose Image
+      </label>
+
+      <input
+        type="file"
+        id="roomImage"
+        accept="image/png, image/jpeg, image/jpg"
+        (change)="onFileSelected($event)"
+        hidden
+      />
+
+      <div class="preview-area">
+        @if (previewUrl) {
+          <img [src]="previewUrl" alt="Room Preview" class="preview-image" />
+        } @else {
+          <p>Image preview will appear here.</p>
+        }
+      </div>
+
+      <button
+        type="button"
+        class="upload-btn"
+        (click)="uploadImage()"
+        [disabled]="isUploading"
+      >
+        {{ isUploading ? 'Uploading...' : 'Upload Room Image' }}
+      </button>
+
+      @if (message) {
+        <p class="upload-message">{{ message }}</p>
+      }
+
+    </div>
+
+    <a routerLink="/dashboard" class="back-link">
+      ← Back to Dashboard
+    </a>
+
+  </main>
+
+  <footer>
+    <p>© 2026 WallVision | Smart Wall Paint Visualizer</p>
+  </footer>
+
+</div>

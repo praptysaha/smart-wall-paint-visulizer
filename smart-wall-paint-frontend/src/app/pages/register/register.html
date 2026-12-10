@@ -1,0 +1,89 @@
+
+<div class="register-page">
+
+  <div class="register-card">
+
+    <div class="logo">Wall<span>Vision</span></div>
+
+    <h1>Create Account</h1>
+
+    <p class="subtitle">
+      Join us and start designing your dream space.
+    </p>
+
+    <form (ngSubmit)="onRegister()">
+
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          placeholder="Enter your full name"
+          [(ngModel)]="name"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Enter your email"
+          [(ngModel)]="email"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Create a password"
+          [(ngModel)]="password"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input
+          type="password"
+          id="confirmPassword"
+          name="confirmPassword"
+          placeholder="Confirm your password"
+          [(ngModel)]="confirmPassword"
+          required
+        />
+      </div>
+
+      @if (message) {
+        <p class="error-message">{{ message }}</p>
+      }
+
+      <button
+        type="submit"
+        class="register-btn"
+        [disabled]="isLoading"
+      >
+        {{ isLoading ? 'Creating Account...' : 'Create Account' }}
+      </button>
+
+    </form>
+
+    <p class="login-text">
+      Already have an account?
+      <a routerLink="/login">Login</a>
+    </p>
+
+    <a routerLink="/" class="back-home">
+      ← Back to Home
+    </a>
+
+  </div>
+
+</div>
