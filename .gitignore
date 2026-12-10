@@ -20,3 +20,5 @@ dist/
 # System files
 .DS_Store
 Thumbs.db
+ 
+smart-wall-paint-frontend/.vscode/mcp.json
